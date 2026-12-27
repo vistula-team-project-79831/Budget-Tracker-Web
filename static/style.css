@@ -1,0 +1,43 @@
+body {
+    font-family: Arial, sans-serif;
+    max-width: 900px;
+    margin: 20px auto;
+    padding: 0 10px;
+}
+
+input, select, button {
+    padding: 6px;
+    margin: 2px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    border: 1px solid #ccc;
+    padding: 6px;
+    text-align: left;
+}
+
+th {
+    background: #eee;
+}
+
+.small {
+    padding: 2px 6px;
+}
+
+.income {
+    color: green;
+}
+
+.expense, .over {
+    color: red;
+}
+
+#message {
+    background: #ffdddd;
+    padding: 10px;
+}
