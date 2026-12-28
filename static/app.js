@@ -3,6 +3,8 @@ const form = document.getElementById("transaction-form");
 const categoryForm = document.getElementById("category-form");
 const categorySelect = document.getElementById("category");
 const filterSelect = document.getElementById("filter");
+const fromInput = document.getElementById("from");
+const toInput = document.getElementById("to");
 const message = document.getElementById("message");
 
 let editId = null;
@@ -76,8 +78,14 @@ async function loadSummary() {
 }
 
 async function loadTransactions() {
-    const response = await fetch("/api/transactions?month=" + monthInput.value +
-        "&category_id=" + filterSelect.value);
+    let url = "/api/transactions?category_id=" + filterSelect.value;
+    if (fromInput.value || toInput.value) {
+        // the date range is used instead of the month, so it can cover several months
+        url += "&from=" + fromInput.value + "&to=" + toInput.value;
+    } else {
+        url += "&month=" + monthInput.value;
+    }
+    const response = await fetch(url);
     const transactions = await response.json();
 
     const table = document.getElementById("transactions");
@@ -181,6 +189,8 @@ async function deleteCategory(id) {
 
 monthInput.onchange = loadAll;
 filterSelect.onchange = loadTransactions;
+fromInput.onchange = loadTransactions;
+toInput.onchange = loadTransactions;
 
 // current month
 const now = new Date();
