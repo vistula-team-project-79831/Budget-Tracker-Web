@@ -2,6 +2,9 @@
 
 Web application for tracking income and expenses. Semester project for Team Project IT.
 
+**Live application:** https://budgettracker79836.pythonanywhere.com/
+(example data is in December 2026)
+
 It is based on our earlier console program in C++:
 https://github.com/Vladyslav-Honcharenko79836/Personal-Budget-Tracker
 
@@ -40,6 +43,11 @@ Tests:
 ```
 python -m pytest
 ```
+
+## Deployment
+
+The application runs on PythonAnywhere (free account). The project is cloned from GitHub
+and the WSGI file imports `app` from `app.py`. The database is the same SQLite file on the server.
 
 ## Architecture
 
