@@ -26,7 +26,11 @@
     </form>
 
     <h2>Transactions</h2>
-    <p>Category: <select id="filter"></select></p>
+    <p>
+        Category: <select id="filter"></select>
+        From: <input type="date" id="from" max="9999-12-31">
+        To: <input type="date" id="to" max="9999-12-31">
+    </p>
     <table>
         <thead>
             <tr><th>Date</th><th>Category</th><th>Description</th><th>Amount (PLN)</th><th></th></tr>
