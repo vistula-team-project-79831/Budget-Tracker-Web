@@ -45,6 +45,30 @@ def test_filter(client):
     assert len(client.get("/api/transactions?month=2026-12&category_id=2").json) == 1
 
 
+def test_filter_by_dates(client):
+    add(client, 10, 2, "2026-11-30")
+    add(client, 20, 2, "2026-12-01")
+    add(client, 30, 3, "2026-12-15")
+    add(client, 40, 2, "2026-12-31")
+
+    def dates(query):
+        return [t["date"] for t in client.get("/api/transactions?" + query).json]
+
+    # both ends are included
+    assert dates("from=2026-11-30&to=2026-12-15") == ["2026-12-15", "2026-12-01", "2026-11-30"]
+    assert dates("from=2026-12-15") == ["2026-12-31", "2026-12-15"]
+    assert dates("to=2026-12-01") == ["2026-12-01", "2026-11-30"]
+    # wrong order is swapped
+    assert dates("from=2026-12-15&to=2026-12-01") == ["2026-12-15", "2026-12-01"]
+    # together with other filters
+    assert dates("from=2026-12-01&to=2026-12-31&category_id=2") == ["2026-12-31", "2026-12-01"]
+    assert dates("from=2026-11-01&to=2026-12-15&month=2026-12") == ["2026-12-15", "2026-12-01"]
+
+    assert client.get("/api/transactions?from=01.12.2026").status_code == 400
+    assert client.get("/api/transactions?to=2026-12-32").status_code == 400
+    assert client.get("/api/transactions?from=2026-1-5").status_code == 400
+
+
 def test_summary(client):
     add(client, 5000, 1)
     add(client, 150, 3)

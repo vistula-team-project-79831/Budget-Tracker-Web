@@ -8,13 +8,13 @@ https://github.com/Vladyslav-Honcharenko79836/Personal-Budget-Tracker
 ## Authors
 
 - Vladyslav Honcharenko (79836) - backend, database, web page, tests
-- Mikhail Shcherbin (79831) - TODO: add contribution and Pull Request link
+- Mikhail Shcherbin (79831) - date range filter for transactions (API, web page, test), [Pull Request #1](https://github.com/vistula-team-project-79836/Budget-Tracker-Web/pull/1)
 
 ## What it can do
 
 - add, edit and delete transactions
 - add and delete categories
-- filter transactions by month and category
+- filter transactions by month, category and date range
 - show income, expenses and balance for a month
 - set a monthly limit for a category and show a warning when it is exceeded
 
@@ -57,7 +57,7 @@ many transactions, `transactions.category_id` is a foreign key.
 
 | Method | URL | Description |
 |---|---|---|
-| GET | /api/transactions | all transactions, optional filters `?month=2026-12&category_id=2` |
+| GET | /api/transactions | all transactions, optional filters `?month=2026-12&category_id=2&from=2026-12-01&to=2026-12-15` |
 | GET | /api/transactions/1 | one transaction |
 | POST | /api/transactions | add |
 | PUT | /api/transactions/1 | edit |
