@@ -145,12 +145,28 @@ def check_transaction(data):
 def get_transactions():
     month = request.args.get("month", "")
     category_id = request.args.get("category_id", "")
+    date_from = request.args.get("from", "")
+    date_to = request.args.get("to", "")
+
+    for date in [date_from, date_to]:
+        # dates are compared as text, so 2026-1-5 is not allowed here
+        if date != "" and (len(date) != 10 or not check_date(date, "%Y-%m-%d")):
+            return jsonify({"error": "Date must be YYYY-MM-DD"}), 400
+    if date_from != "" and date_to != "" and date_from > date_to:
+        # same as in the C++ version
+        date_from, date_to = date_to, date_from
 
     sql = SELECT_TRANSACTIONS + " WHERE date LIKE ?"
     params = [month + "%"]
     if category_id != "":
         sql += " AND category_id = ?"
         params.append(category_id)
+    if date_from != "":
+        sql += " AND date >= ?"
+        params.append(date_from)
+    if date_to != "":
+        sql += " AND date <= ?"
+        params.append(date_to)
     sql += " ORDER BY date DESC, transactions.id DESC"
     return jsonify(select(sql, params))
 
