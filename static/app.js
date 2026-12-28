@@ -1,4 +1,5 @@
-const monthInput = document.getElementById("month");
+const monthSelect = document.getElementById("month");
+const yearInput = document.getElementById("year");
 const form = document.getElementById("transaction-form");
 const categoryForm = document.getElementById("category-form");
 const categorySelect = document.getElementById("category");
@@ -8,6 +9,19 @@ const toInput = document.getElementById("to");
 const message = document.getElementById("message");
 
 let editId = null;
+
+// own list, because <input type="month"> uses the language of the browser
+const months = ["January", "February", "March", "April", "May", "June", "July",
+    "August", "September", "October", "November", "December"];
+
+function getMonth() {
+    return yearInput.value + "-" + monthSelect.value;
+}
+
+function showError(text) {
+    message.textContent = text;
+    message.hidden = false;
+}
 
 async function sendRequest(url, method, data) {
     message.hidden = true;
@@ -21,8 +35,7 @@ async function sendRequest(url, method, data) {
     }
     const result = await response.json();
     if (!response.ok) {
-        message.textContent = result.error;
-        message.hidden = false;
+        showError(result.error);
         return false;
     }
     return true;
@@ -37,8 +50,12 @@ function addButton(parent, text, onClick) {
 }
 
 async function loadSummary() {
-    const response = await fetch("/api/summary?month=" + monthInput.value);
+    const response = await fetch("/api/summary?month=" + getMonth());
     const summary = await response.json();
+    if (!response.ok) {
+        showError(summary.error);
+        return;
+    }
 
     document.getElementById("income").textContent = summary.income.toFixed(2) + " PLN";
     document.getElementById("expenses").textContent = summary.expenses.toFixed(2) + " PLN";
@@ -83,10 +100,14 @@ async function loadTransactions() {
         // the date range is used instead of the month, so it can cover several months
         url += "&from=" + fromInput.value + "&to=" + toInput.value;
     } else {
-        url += "&month=" + monthInput.value;
+        url += "&month=" + getMonth();
     }
     const response = await fetch(url);
     const transactions = await response.json();
+    if (!response.ok) {
+        showError(transactions.error);
+        return;
+    }
 
     const table = document.getElementById("transactions");
     table.innerHTML = "";
@@ -187,12 +208,24 @@ async function deleteCategory(id) {
     }
 }
 
-monthInput.onchange = loadAll;
-filterSelect.onchange = loadTransactions;
-fromInput.onchange = loadTransactions;
-toInput.onchange = loadTransactions;
+// hide the old error message and load again
+function reload() {
+    message.hidden = true;
+    loadAll();
+}
+
+monthSelect.onchange = reload;
+yearInput.onchange = reload;
+filterSelect.onchange = reload;
+fromInput.onchange = reload;
+toInput.onchange = reload;
+
+for (let i = 0; i < months.length; i++) {
+    monthSelect.add(new Option(months[i], String(i + 1).padStart(2, "0")));
+}
 
 // current month
 const now = new Date();
-monthInput.value = now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0");
+monthSelect.value = String(now.getMonth() + 1).padStart(2, "0");
+yearInput.value = now.getFullYear();
 loadAll();

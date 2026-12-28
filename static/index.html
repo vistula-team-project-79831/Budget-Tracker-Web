@@ -9,46 +9,55 @@
     <h1>Budget Tracker</h1>
     <p id="message" hidden></p>
 
-    <p>Month: <input type="month" id="month" required></p>
-    <p>
-        Income: <b id="income"></b> |
-        Expenses: <b id="expenses"></b> |
-        Balance: <b id="balance"></b>
-    </p>
+    <div class="box">
+        Month: <select id="month"></select>
+        <input type="number" id="year" min="2000" max="2100">
+        <p class="totals">
+            <span>Income <b id="income" class="income"></b></span>
+            <span>Expenses <b id="expenses" class="expense"></b></span>
+            <span>Balance <b id="balance"></b></span>
+        </p>
+    </div>
 
-    <h2>Transaction</h2>
-    <form id="transaction-form">
-        <input type="number" id="amount" placeholder="Amount" min="0.01" step="0.01" required>
-        <input type="date" id="date" required>
-        <select id="category"></select>
-        <input type="text" id="description" placeholder="Description">
-        <button id="save">Add</button>
-    </form>
+    <div class="box">
+        <h2>Transaction</h2>
+        <form id="transaction-form" novalidate>
+            <input type="number" id="amount" placeholder="Amount" min="0.01" step="0.01" required>
+            <input type="text" id="date" placeholder="YYYY-MM-DD" required>
+            <select id="category"></select>
+            <input type="text" id="description" placeholder="Description">
+            <button id="save">Add</button>
+        </form>
+    </div>
 
-    <h2>Transactions</h2>
-    <p>
-        Category: <select id="filter"></select>
-        From: <input type="date" id="from" max="9999-12-31">
-        To: <input type="date" id="to" max="9999-12-31">
-    </p>
-    <table>
-        <thead>
-            <tr><th>Date</th><th>Category</th><th>Description</th><th>Amount (PLN)</th><th></th></tr>
-        </thead>
-        <tbody id="transactions"></tbody>
-    </table>
+    <div class="box">
+        <h2>Transactions</h2>
+        <p>
+            Category: <select id="filter"></select>
+            From: <input type="text" id="from" placeholder="YYYY-MM-DD">
+            To: <input type="text" id="to" placeholder="YYYY-MM-DD">
+        </p>
+        <table>
+            <thead>
+                <tr><th>Date</th><th>Category</th><th>Description</th><th>Amount (PLN)</th><th></th></tr>
+            </thead>
+            <tbody id="transactions"></tbody>
+        </table>
+    </div>
 
-    <h2>Categories</h2>
-    <ul id="categories"></ul>
-    <form id="category-form">
-        <input type="text" id="category-name" placeholder="New category" required>
-        <select id="category-type">
-            <option>expense</option>
-            <option>income</option>
-        </select>
-        <input type="number" id="category-limit" placeholder="Monthly limit" min="0.01" step="0.01">
-        <button>Add</button>
-    </form>
+    <div class="box">
+        <h2>Categories</h2>
+        <ul id="categories"></ul>
+        <form id="category-form" novalidate>
+            <input type="text" id="category-name" placeholder="New category" required>
+            <select id="category-type">
+                <option>expense</option>
+                <option>income</option>
+            </select>
+            <input type="number" id="category-limit" placeholder="Monthly limit" min="0.01" step="0.01">
+            <button>Add</button>
+        </form>
+    </div>
 
     <script src="/static/app.js"></script>
 </body>

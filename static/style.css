@@ -3,11 +3,78 @@ body {
     max-width: 900px;
     margin: 20px auto;
     padding: 0 10px;
+    background: #181b20;
+    color: #e6e6e6;
+}
+
+h1 {
+    color: #f0b54a;
+}
+
+h2 {
+    margin-top: 0;
+    font-size: 20px;
+}
+
+.box {
+    background: #22262d;
+    border: 1px solid #343a44;
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 16px;
+}
+
+.totals {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    margin-bottom: 0;
+}
+
+.totals b {
+    display: block;
+    font-size: 22px;
+    margin-top: 4px;
 }
 
 input, select, button {
-    padding: 6px;
+    padding: 8px;
     margin: 2px;
+    font-size: 14px;
+    border: 1px solid #4a515d;
+    border-radius: 5px;
+    background: #181b20;
+    color: #e6e6e6;
+}
+
+#date, #from, #to {
+    width: 110px;
+}
+
+#amount, #year {
+    width: 90px;
+}
+
+button {
+    background: #f0b54a;
+    border-color: #f0b54a;
+    color: #181b20;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #d99d30;
+}
+
+.small {
+    padding: 4px 8px;
+    font-size: 13px;
+    background: #22262d;
+    color: #f0b54a;
+}
+
+.small:hover {
+    background: #343a44;
 }
 
 table {
@@ -16,28 +83,35 @@ table {
 }
 
 th, td {
-    border: 1px solid #ccc;
-    padding: 6px;
+    border-bottom: 1px solid #343a44;
+    padding: 8px;
     text-align: left;
 }
 
 th {
-    background: #eee;
+    background: #2c313a;
 }
 
-.small {
-    padding: 2px 6px;
+ul {
+    list-style: none;
+    padding: 0;
+}
+
+li {
+    padding: 6px 0;
+    border-bottom: 1px solid #343a44;
 }
 
 .income {
-    color: green;
+    color: #5fcf8a;
 }
 
 .expense, .over {
-    color: red;
+    color: #ff7b70;
 }
 
 #message {
-    background: #ffdddd;
+    background: #5a2523;
+    border-radius: 5px;
     padding: 10px;
 }
